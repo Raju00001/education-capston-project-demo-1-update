@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="bn" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>খেলো এবং শেখো — বাংলাদেশ ভর্তি প্রস্তুতি</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="topnav">
+      <a
+        href="#"
+        class="logo"
+        onclick="
+          showHome();
+          return false;
+        "
+      >
+        <span class="logo-main"
+          >খেলো<span class="logo-amp">&amp;</span>শেখো</span
+        >
+      </a>
+      <div class="nav-menu" id="nav-menu">
+        <button class="nav-btn" id="nb-home" onclick="showHome(this)">
+          <i class="fa-solid fa-house"></i> হোম
+        </button>
+        <button
+          class="nav-btn"
+          id="nb-questions"
+          onclick="showSection('questions', this)"
+        >
+          <i class="fa-solid fa-book-open"></i> প্রশ্নব্যাংক
+        </button>
+        <button
+          class="nav-btn"
+          id="nb-battle"
+          onclick="showSection('battle', this)"
+        >
+          <i class="fa-solid fa-swords"></i> MCQ যুদ্ধ
+        </button>
+        <button
+          class="nav-btn"
+          id="nb-leaderboard"
+          onclick="showSection('leaderboard', this)"
+        >
+          <i class="fa-solid fa-trophy"></i> লিডারবোর্ড
+        </button>
+        <button
+          class="nav-btn"
+          id="nb-roadmap"
+          onclick="showSection('roadmap', this)"
+        >
+          <i class="fa-solid fa-map"></i> রোডম্যাপ
+        </button>
+        <button
+          class="nav-btn"
+          id="nb-notes"
+          onclick="showSection('notes', this)"
+        >
+          <i class="fa-solid fa-note-sticky"></i> নোটস
+        </button>
+        <button class="nav-btn" id="nb-ai" onclick="showSection('ai', this)">
+          <i class="fa-solid fa-brain"></i> AI গাইড
+        </button>
+        <button
+          class="nav-btn"
+          id="nb-scholarship"
+          onclick="showSection('scholarship', this)"
+        >
+          <i class="fa-solid fa-graduation-cap"></i> বৃত্তি
+        </button>
+      </div>
+      <div class="nav-center">
+        <form class="nav-search" onsubmit="return false;">
+          <input type="text" placeholder="প্রশ্ন বা বিষয় খুঁজুন..." />
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" onclick="toggleTheme()">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <div class="profile-pill" onclick="showSection('profile')">
+          <div class="profile-av">র</div>
+          <span class="profile-name">রাফি</span>
+        </div>
+      </div>
+      <button class="hamburger" onclick="toggleMob()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile nav -->
+    <div class="mob-nav" id="mob-nav">
+      <button
+        class="mob-btn"
+        onclick="
+          showHome();
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-house"></i> হোম
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('questions');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-book-open"></i> প্রশ্নব্যাংক
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('battle');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-swords"></i> MCQ যুদ্ধ
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('leaderboard');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-trophy"></i> লিডারবোর্ড
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('roadmap');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-map"></i> রোডম্যাপ
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('notes');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-note-sticky"></i> নোটস
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('ai');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-brain"></i> AI গাইড
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('scholarship');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-graduation-cap"></i> বৃত্তি
+      </button>
+      <button
+        class="mob-btn"
+        onclick="
+          showSection('profile');
+          closeMob();
+        "
+      >
+        <i class="fa-solid fa-user"></i> প্রোফাইল
+      </button>
+    </div>
+
+    <!-- Subject bar (Now globally visible) -->
+    <div class="subjectbar" id="subjectbar">
+      <div class="subjectbar-inner">
+        <button class="sbar-btn active" onclick="selectSubject(this, 'bio1')">
+          🧬 জীববিজ্ঞান ১ম
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'bio2')">
+          🔬 জীববিজ্ঞান ২য়
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'phy1')">
+          ⚛️ পদার্থবিজ্ঞান ১ম
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'phy2')">
+          🔋 পদার্থবিজ্ঞান ২য়
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'chem1')">
+          🧪 রসায়ন ১ম
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'chem2')">
+          ⚗️ রসায়ন ২য়
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'math1')">
+          📐 উচ্চতর গণিত ১ম
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'math2')">
+          📊 উচ্চতর গণিত ২য়
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'eng')">
+          💬 ইংরেজি ২য়
+        </button>
+        <button class="sbar-btn" onclick="selectSubject(this, 'ict')">
+          💻 আইসিটি
+        </button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home-sec">
+      <section class="hero">
+        <div class="hero-orb o1"></div>
+        <div class="hero-orb o2"></div>
+        <div class="hero-inner">
+          <div class="hero-badge">
+            <span class="live-dot"></span> এখন ১২,০০০+ শিক্ষার্থী অনলাইনে
+          </div>
+          <h1>
+            পড়ো, খেলো, জয় করো —<br /><span class="hero-grad"
+              >স্বপ্নের বিশ্ববিদ্যালয়ে ভর্তি হও</span
+            >
+          </h1>
+          <p class="hero-p">
+            HSC ও ভর্তি পরীক্ষার সম্পূর্ণ প্রস্তুতি — MCQ যুদ্ধ, AI গাইড, লাইভ
+            লিডারবোর্ড এবং আরও অনেক কিছু।
+          </p>
+          <div class="cta-row">
+            <button class="btn-pri" onclick="showSection('questions')">
+              <i class="fa-solid fa-rocket"></i> এখনই শুরু করো
+            </button>
+            <button class="btn-sec" onclick="showSection('battle')">
+              <i class="fa-solid fa-swords"></i> Battle খেলো
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="stats-wrap">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-n" data-target="50000">0</div>
+            <div class="stat-l">প্রশ্ন সংগৃহীত</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-n" data-target="38">0</div>
+            <div class="stat-l">বিশ্ববিদ্যালয় প্রশ্ন</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-n" data-target="12000">0</div>
+            <div class="stat-l">সক্রিয় শিক্ষার্থী</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-n" data-target="500">0</div>
+            <div class="stat-l">কলেজ যুক্ত</div>
+          </div>
+        </div>
+      </div>
+      <div class="feat-wrap">
+        <h2 class="feat-h">সব কিছু এক জায়গায়</h2>
+        <div class="feat-grid">
+          <div class="feat-card" onclick="showSection('questions')">
+            <div class="feat-ico bg-teal">📚</div>
+            <div class="feat-info">
+              <b>প্রশ্নব্যাংক</b><span>বছর অনুযায়ী MCQ ও CQ</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+          <div class="feat-card" onclick="showSection('battle')">
+            <div class="feat-ico bg-red">⚔️</div>
+            <div class="feat-info">
+              <b>MCQ যুদ্ধ</b><span>বন্ধুর সাথে রিয়েল-টাইম ১v১</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+          <div class="feat-card" onclick="showSection('ai')">
+            <div class="feat-ico bg-blue">🤖</div>
+            <div class="feat-info">
+              <b>AI ভর্তি গাইড</b><span>রোল দাও, যোগ্যতা জানো</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+          <div class="feat-card" onclick="showSection('roadmap')">
+            <div class="feat-ico bg-green">🗺️</div>
+            <div class="feat-info">
+              <b>ভিডিও রোডম্যাপ</b><span>অধ্যায় অনুযায়ী YouTube ভিডিও</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+          <div class="feat-card" onclick="showSection('notes')">
+            <div class="feat-ico bg-yellow">📝</div>
+            <div class="feat-info">
+              <b>নোটস</b><span>সেরা নোটস পড়ো, বিক্রয়ে আয় করো</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+          <div class="feat-card" onclick="showSection('leaderboard')">
+            <div class="feat-ico bg-orange">🏆</div>
+            <div class="feat-info">
+              <b>লিডারবোর্ড</b><span>যুদ্ধ পয়েন্টে সেরা শিক্ষার্থীরা</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+          <div class="feat-card" onclick="showSection('profile')">
+            <div class="feat-ico bg-purple">📊</div>
+            <div class="feat-info">
+              <b>পড়ার ট্র্যাকার</b
+              ><span>প্রতিদিনের পড়ার সময় ট্র্যাক করো</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+          <div class="feat-card" onclick="showSection('scholarship')">
+            <div class="feat-ico bg-pink">🎓</div>
+            <div class="feat-info">
+              <b>বৃত্তি</b><span>দেশি ও বিদেশি বৃত্তির তথ্য</span>
+            </div>
+            <i class="fa-solid fa-arrow-right fa"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUESTION BANK -->
+    <div id="sec-questions" class="page-sec">
+      <div class="sidebar" id="qsidebar">
+        <div class="sb-head">
+          <i class="fa-solid fa-book-open"></i>
+          <span id="sb-subj-name">জীববিজ্ঞান ১ম পত্র</span>
+        </div>
+        <div class="sb-inner">
+          <div class="sb-sec-title">অধ্যায়সমূহ</div>
+          <div id="chapter-list"></div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="ctopbar">
+          <button class="mob-sb-btn" onclick="toggleSb()">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="ctb-s" id="ctb-subj">জীববিজ্ঞান ১ম পত্র</span>
+          <span class="ctb-sep">›</span>
+          <span class="ctb-c" id="ctb-chap">কোষ বিভাজন</span>
+          <div class="ctb-tags">
+            <button
+              class="ctb-tag tag-mcq sel"
+              onclick="switchTab('mcq', this)"
+            >
+              MCQ
+            </button>
+            <button class="ctb-tag tag-cq" onclick="switchTab('cq', this)">
+              CQ
+            </button>
+            <button
+              class="ctb-tag tag-board"
+              onclick="switchTab('board', this)"
+            >
+              বোর্ড
+            </button>
+            <button class="ctb-tag tag-uni" onclick="switchTab('uni', this)">
+              বিশ্ববিদ্যালয়
+            </button>
+          </div>
+        </div>
+        <div class="ch-content">
+          <div class="ch-hdr">
+            <div class="ch-label" id="ch-num">অধ্যায় ০১</div>
+            <h1 class="ch-title" id="ch-title">কোষ বিভাজন</h1>
+            <p class="ch-sub" id="ch-sub">
+              মাইটোসিস ও মিয়োসিস, কোষ চক্র — HSC ও বিশ্ববিদ্যালয় ভর্তির জন্য
+              গুরুত্বপূর্ণ।
+            </p>
+          </div>
+          <div class="prog-box">
+            <div class="prog-title">তোমার অগ্রগতি</div>
+            <div class="prog-bg">
+              <div class="prog-fill" id="prog-fill" style="width: 45%"></div>
+            </div>
+            <div class="prog-info">
+              <span id="prog-pct">৪৫% সম্পন্ন</span
+              ><span id="prog-cnt">৩৮ / ৮৪ প্রশ্ন</span>
+            </div>
+          </div>
+          <div class="q-type-tabs">
+            <button class="qtab active" onclick="switchTab('mcq', this)">
+              MCQ <span id="mcq-count">(৫৬)</span>
+            </button>
+            <button class="qtab" onclick="switchTab('cq', this)">
+              CQ <span id="cq-count">(২৮)</span>
+            </button>
+            <button class="qtab" onclick="switchTab('board', this)">
+              বোর্ড
+            </button>
+            <button class="qtab" onclick="switchTab('uni', this)">
+              বিশ্ববিদ্যালয়
+            </button>
+          </div>
+          <!-- MCQ -->
+          <div class="q-sec visible" id="tab-mcq">
+            <div id="mcq-container"></div>
+          </div>
+          <!-- CQ -->
+          <div class="q-sec" id="tab-cq">
+            <div id="cq-container"></div>
+          </div>
+          <!-- Board -->
+          <div class="q-sec" id="tab-board">
+            <div class="info-banner b-board">
+              📋 <strong>বোর্ড পরীক্ষার প্রশ্ন</strong> — সকল HSC বোর্ড থেকে
+              সংগৃহীত।
+            </div>
+            <div class="table-wrap" id="board-table-wrap"></div>
+          </div>
+          <!-- University -->
+          <div class="q-sec" id="tab-uni">
+            <div class="info-banner b-uni">
+              🎓 <strong>বিশ্ববিদ্যালয় ভর্তি প্রশ্ন</strong> — বছর ও গুরুত্ব
+              অনুযায়ী সাজানো।
+            </div>
+            <div class="table-wrap" id="uni-table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MCQ BATTLE -->
+    <div id="sec-battle" class="page-sec full-col">
+      <div class="sec-inner wide">
+        <div class="sec-head">
+          <h2>⚔️ MCQ যুদ্ধ</h2>
+          <p>
+            বন্ধুকে রিয়েল-টাইমে চ্যালেঞ্জ করো। দ্রুত উত্তর দাও, পয়েন্ট অর্জন
+            করো, লিডারবোর্ড দখল করো।
+          </p>
+        </div>
+
+        <!-- Lobby -->
+        <div id="battle-lobby">
+          <!-- Player cards + VS -->
+          <div class="lobby-grid">
+            <div class="player-setup">
+              <div class="ps-header ps-teal">
+                <i class="fa-solid fa-user"></i> খেলোয়াড় ১
+              </div>
+              <div class="ps-body">
+                <div class="ps-fg">
+                  <label class="ps-lbl">নাম</label
+                  ><input class="ps-inp" id="p1-name" value="রাফি আহমেদ" />
+                </div>
+                <div class="ps-fg">
+                  <label class="ps-lbl">কলেজ</label
+                  ><input class="ps-inp" id="p1-college" value="নটর ডেম কলেজ" />
+                </div>
+              </div>
+            </div>
+            <div class="lobby-center">
+              <div class="vs-ball">VS</div>
+              <div style="margin-top: 16px; width: 100%">
+                <label
+                  class="ps-lbl"
+                  style="display: block; text-align: center; margin-bottom: 6px"
+                  >বিষয়</label
+                >
+                <select class="ps-inp" id="battle-subject">
+                  <option value="bio1">জীববিজ্ঞান ১ম পত্র</option>
+                  <option value="bio2">জীববিজ্ঞান ২য় পত্র</option>
+                  <option value="phy1">পদার্থবিজ্ঞান ১ম পত্র</option>
+                  <option value="phy2">পদার্থবিজ্ঞান ২য় পত্র</option>
+                  <option value="chem1">রসায়ন ১ম পত্র</option>
+                  <option value="chem2">রসায়ন ২য় পত্র</option>
+                  <option value="math1">উচ্চতর গণিত ১ম</option>
+                  <option value="math2">উচ্চতর গণিত ২য়</option>
+                  <option value="ict">আইসিটি</option>
+                </select>
+              </div>
+            </div>
+            <div class="player-setup">
+              <div class="ps-header ps-red">
+                <i class="fa-solid fa-user"></i> খেলোয়াড় ২
+              </div>
+              <div class="ps-body">
+                <div class="ps-fg">
+                  <label class="ps-lbl">নাম</label
+                  ><input class="ps-inp" id="p2-name" value="তামিম হাসান" />
+                </div>
+                <div class="ps-fg">
+                  <label class="ps-lbl">কলেজ</label
+                  ><input class="ps-inp" id="p2-college" value="ঢাকা কলেজ" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode Selection -->
+          <div class="mode-section">
+            <h3 class="mode-title">যুদ্ধের ধরন বেছে নাও</h3>
+            <div class="mode-grid">
+              <div
+                class="mode-card selected"
+                id="mc-custom"
+                onclick="pickMode('custom')"
+              >
+                <div class="mc-icon">✍️</div>
+                <div class="mc-title">নিজস্ব প্রশ্ন</div>
+                <div class="mc-desc">
+                  খেলোয়াড় ১ খেলোয়াড় ২-এর জন্য প্রশ্ন লেখে, তারপর খেলোয়াড় ২
+                  খেলোয়াড় ১-এর জন্য লেখে। যে সঠিক উত্তর দেবে সে পয়েন্ট পাবে!
+                </div>
+                <div class="mc-tag">২ রাউন্ড</div>
+              </div>
+              <div class="mode-card" id="mc-web" onclick="pickMode('web')">
+                <div class="mc-icon">🌐</div>
+                <div class="mc-title">ওয়েব প্রশ্ন</div>
+                <div class="mc-desc">
+                  নির্বাচিত বিষয় থেকে গুরুত্বপূর্ণ প্রশ্ন। দুজনেই একই সেট উত্তর
+                  দেবে — যে দ্রুত ও সঠিক সে জিতবে!
+                </div>
+                <div class="mc-tag">১০টি প্রশ্ন</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 24px">
+            <button class="btn-start" onclick="startBattle()">
+              <i class="fa-solid fa-play"></i> যুদ্ধ শুরু করো
+            </button>
+          </div>
+        </div>
+
+        <!-- ═══ CUSTOM MODE SCREENS ═══ -->
+
+        <!-- Custom R1: P1 writes -->
+        <div id="cr1-write" style="display: none">
+          <div class="round-header">
+            <div class="rh-round">রাউন্ড ১ / ২</div>
+            <div class="rh-title" id="cr1-write-title">
+              খেলোয়াড় ১ খেলোয়াড় ২-এর জন্য প্রশ্ন লিখবে
+            </div>
+            <div class="rh-sub">
+              নির্বাচিত বিষয়ের উপর একটি বহুনির্বাচনী প্রশ্ন লেখো
+            </div>
+          </div>
+          <div class="create-card">
+            <div class="cc-fg">
+              <label class="ps-lbl">প্রশ্ন</label
+              ><textarea
+                class="ps-inp"
+                id="cr1-q"
+                rows="3"
+                placeholder="এখানে প্রশ্ন লেখো..."
+              ></textarea>
+            </div>
+            <div class="opts-grid">
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প ক</label
+                ><input class="ps-inp" id="cr1-a" placeholder="বিকল্প ক" />
+              </div>
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প খ</label
+                ><input class="ps-inp" id="cr1-b" placeholder="বিকল্প খ" />
+              </div>
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প গ</label
+                ><input class="ps-inp" id="cr1-c" placeholder="বিকল্প গ" />
+              </div>
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প ঘ</label
+                ><input class="ps-inp" id="cr1-d" placeholder="বিকল্প ঘ" />
+              </div>
+            </div>
+            <div class="cc-fg">
+              <label class="ps-lbl">সঠিক উত্তর</label>
+              <select class="ps-inp" id="cr1-ans">
+                <option value="a">ক</option>
+                <option value="b">খ</option>
+                <option value="c">গ</option>
+                <option value="d">ঘ</option>
+              </select>
+            </div>
+            <button class="btn-start" onclick="submitCustom(1)">
+              <i class="fa-solid fa-arrow-right"></i> জমা দাও — খেলোয়াড় ২-কে
+              দাও
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom R1: P2 answers -->
+        <div id="cr1-answer" style="display: none">
+          <div class="round-header">
+            <div class="rh-round">রাউন্ড ১ — উত্তর পর্ব</div>
+            <div class="rh-title" id="cr1-ans-title">
+              খেলোয়াড় ২ — প্রশ্নের উত্তর দাও!
+            </div>
+            <div class="timer-bar">
+              <div class="timer-fill" id="tf1" style="width: 100%"></div>
+            </div>
+            <div class="rh-timer" id="rt1">৩০ সে</div>
+          </div>
+          <div class="live-q-wrap" id="cr1-lq"></div>
+        </div>
+
+        <!-- Custom R2: P2 writes -->
+        <div id="cr2-write" style="display: none">
+          <div class="round-header">
+            <div class="rh-round">রাউন্ড ২ / ২</div>
+            <div class="rh-title" id="cr2-write-title">
+              খেলোয়াড় ২ খেলোয়াড় ১-এর জন্য প্রশ্ন লিখবে
+            </div>
+            <div class="rh-sub">
+              নির্বাচিত বিষয়ের উপর একটি বহুনির্বাচনী প্রশ্ন লেখো
+            </div>
+          </div>
+          <div class="create-card">
+            <div class="cc-fg">
+              <label class="ps-lbl">প্রশ্ন</label
+              ><textarea
+                class="ps-inp"
+                id="cr2-q"
+                rows="3"
+                placeholder="এখানে প্রশ্ন লেখো..."
+              ></textarea>
+            </div>
+            <div class="opts-grid">
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প ক</label
+                ><input class="ps-inp" id="cr2-a" placeholder="বিকল্প ক" />
+              </div>
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প খ</label
+                ><input class="ps-inp" id="cr2-b" placeholder="বিকল্প খ" />
+              </div>
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প গ</label
+                ><input class="ps-inp" id="cr2-c" placeholder="বিকল্প গ" />
+              </div>
+              <div class="cc-fg">
+                <label class="ps-lbl">বিকল্প ঘ</label
+                ><input class="ps-inp" id="cr2-d" placeholder="বিকল্প ঘ" />
+              </div>
+            </div>
+            <div class="cc-fg">
+              <label class="ps-lbl">সঠিক উত্তর</label>
+              <select class="ps-inp" id="cr2-ans">
+                <option value="a">ক</option>
+                <option value="b">খ</option>
+                <option value="c">গ</option>
+                <option value="d">ঘ</option>
+              </select>
+            </div>
+            <button class="btn-start" onclick="submitCustom(2)">
+              <i class="fa-solid fa-arrow-right"></i> জমা দাও — খেলোয়াড় ১-কে
+              দাও
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom R2: P1 answers -->
+        <div id="cr2-answer" style="display: none">
+          <div class="round-header">
+            <div class="rh-round">রাউন্ড ২ — উত্তর পর্ব</div>
+            <div class="rh-title" id="cr2-ans-title">
+              খেলোয়াড় ১ — প্রশ্নের উত্তর দাও!
+            </div>
+            <div class="timer-bar">
+              <div class="timer-fill" id="tf2" style="width: 100%"></div>
+            </div>
+            <div class="rh-timer" id="rt2">৩০ সে</div>
+          </div>
+          <div class="live-q-wrap" id="cr2-lq"></div>
+        </div>
+
+        <!-- ═══ WEB MODE ═══ -->
+        <div id="web-mode" style="display: none">
+          <!-- Scoreboard -->
+          <div class="scoreboard">
+            <div class="sb-player sb-left">
+              <div class="sb-av p1-av" id="wp1-av">র</div>
+              <div class="sb-name" id="wp1-name">রাফি আহমেদ</div>
+              <div class="sb-college" id="wp1-college">নটর ডেম</div>
+              <div class="sb-score p1-score" id="wp1-score">০</div>
+              <div class="sb-pts-lbl">পয়েন্ট</div>
+              <div class="pmini">
+                <div class="pmini-fill" id="wp1-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="sb-center">
+              <div class="live-badge"><span class="live-dot"></span>লাইভ</div>
+              <div class="sb-qnum" id="wqnum">প্র ১/১০</div>
+              <div class="sb-vs">VS</div>
+            </div>
+            <div class="sb-player sb-right">
+              <div class="sb-av p2-av" id="wp2-av">ত</div>
+              <div class="sb-name" id="wp2-name">তামিম হাসান</div>
+              <div class="sb-college" id="wp2-college">ঢাকা কলেজ</div>
+              <div class="sb-score p2-score" id="wp2-score">০</div>
+              <div class="sb-pts-lbl">পয়েন্ট</div>
+              <div class="pmini">
+                <div
+                  class="pmini-fill"
+                  id="wp2-bar"
+                  style="width: 0%; background: #ef4444"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="turn-box" id="turn-box">
+            <i class="fa-solid fa-circle-arrow-right"></i>
+            <span id="turn-txt">খেলোয়াড় ১-এর পালা</span>
+          </div>
+          <div class="web-q-card">
+            <div class="timer-bar">
+              <div class="timer-fill" id="wtf" style="width: 100%"></div>
+            </div>
+            <div class="web-q-top">
+              <span class="web-q-lbl" id="wqlbl">প্রশ্ন ১</span>
+              <span class="rh-timer" id="wt">৩০ সে</span>
+            </div>
+            <div class="web-q-txt" id="wqtxt">লোড হচ্ছে...</div>
+            <div class="web-q-opts" id="wqopts"></div>
+          </div>
+        </div>
+
+        <!-- Battle Result -->
+        <div id="battle-result" style="display: none">
+          <div class="result-card">
+            <div class="rc-trophy" id="rc-trophy">🏆</div>
+            <div class="rc-winner" id="rc-winner">খেলোয়াড় ১ জিতেছে!</div>
+            <div class="rc-sub" id="rc-sub">দুজনকেই অভিনন্দন!</div>
+            <div class="rc-scores">
+              <div class="rc-sbox">
+                <div class="rc-name" id="rp1n">রাফি</div>
+                <div class="rc-score p1-score" id="rp1s">০</div>
+                <div class="rc-slbl">পয়েন্ট</div>
+              </div>
+              <div class="rc-sbox">
+                <div class="rc-name" id="rp2n">তামিম</div>
+                <div class="rc-score p2-score" id="rp2s">০</div>
+                <div class="rc-slbl">পয়েন্ট</div>
+              </div>
+            </div>
+            <button
+              class="btn-start"
+              onclick="resetBattle()"
+              style="margin-top: 20px"
+            >
+              <i class="fa-solid fa-rotate"></i> আবার খেলো
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div id="sec-leaderboard" class="page-sec full-col">
+      <div class="sec-inner">
+        <div class="sec-head">
+          <h2>🏆 সাপ্তাহিক লিডারবোর্ড</h2>
+          <p>
+            শুধুমাত্র MCQ যুদ্ধ পয়েন্ট অনুযায়ী র‍্যাংকিং। প্রতি সোমবার রিসেট
+            হয়।
+          </p>
+        </div>
+        <div class="table-wrap lb-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>র‍্যাংক</th>
+                <th>শিক্ষার্থী</th>
+                <th>কলেজ</th>
+                <th>যুদ্ধ জয়</th>
+                <th>নির্ভুলতা</th>
+                <th>যুদ্ধ পয়েন্ট</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div id="sec-roadmap" class="page-sec full-col">
+      <div class="sec-inner wide">
+        <div class="sec-head">
+          <h2>🗺️ ভিডিও রোডম্যাপ</h2>
+          <p>
+            বিষয় বেছে নাও, অধ্যায় বেছে নাও — ক্রমানুযায়ী YouTube ভিডিও পাও।
+          </p>
+        </div>
+        <div class="rm-subj-grid" id="rm-subj-grid">
+          <div class="rm-sc active" onclick="selectRMS(this, 'bio1')">
+            🧬 জীববিজ্ঞান ১ম
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'bio2')">
+            🔬 জীববিজ্ঞান ২য়
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'phy1')">
+            ⚛️ পদার্থবিজ্ঞান ১ম
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'phy2')">
+            🔋 পদার্থবিজ্ঞান ২য়
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'chem1')">
+            🧪 রসায়ন ১ম
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'chem2')">
+            ⚗️ রসায়ন ২য়
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'math1')">
+            📐 উচ্চতর গণিত ১ম
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'math2')">
+            📊 উচ্চতর গণিত ২য়
+          </div>
+          <div class="rm-sc" onclick="selectRMS(this, 'ict')">💻 আইসিটি</div>
+        </div>
+        <div class="rm-layout">
+          <div class="rm-ch-list" id="rm-ch-list"></div>
+          <div class="rm-vid-area" id="rm-vid-area">
+            <div class="rm-ph">← বাম থেকে একটি অধ্যায় বেছে নাও</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div id="sec-notes" class="page-sec full-col">
+      <div class="sec-inner">
+        <div class="sec-head">
+          <h2>📝 সেরা শিক্ষার্থীদের নোটস</h2>
+          <p>
+            সাবস্ক্রিপশনে ডাউনলোড করো। তোমার নোটস আপলোড করো এবং প্রতি বিক্রয়ে
+            ৫০% আয় করো।
+          </p>
+        </div>
+        <div class="info-banner b-notes">
+          💰 <strong>তোমার নোটস বিক্রি করো:</strong> প্রতিটি সাবস্ক্রিপশনের ৫০%
+          তোমার অ্যাকাউন্টে যাবে।
+        </div>
+        <div class="note-list">
+          <div class="note-item">
+            <div class="note-av" style="background: var(--ps); color: var(--p)">
+              রত
+            </div>
+            <div class="ni-info">
+              <div class="ni-name">
+                রাহেলা তাবাস্সুম <span class="nibadge">BUET ২০২৪</span>
+              </div>
+              <div class="ni-sub">
+                জীববিজ্ঞান ১ম — সম্পূর্ণ নোটস (হাতে লেখা + টাইপ করা)
+              </div>
+              <div class="ni-stars">
+                ★★★★★ <span>(৩৪২ রিভিউ) · ৩,৪২০ ডাউনলোড</span>
+              </div>
+            </div>
+            <button class="ni-btn">সাবস্ক্রাইব করো</button>
+          </div>
+          <div class="note-item">
+            <div class="note-av" style="background: #eff6ff; color: #1d4ed8">
+              সর
+            </div>
+            <div class="ni-info">
+              <div class="ni-name">
+                সিফাত রহমান
+                <span
+                  class="nibadge"
+                  style="background: #fef2f2; color: #b91c1c"
+                  >DMCH ২০২৪</span
+                >
+              </div>
+              <div class="ni-sub">পদার্থবিজ্ঞান + গণিত শর্টকাট ফর্মুলাসহ</div>
+              <div class="ni-stars">
+                ★★★★☆ <span>(২৮৮ রিভিউ) · ২,৮৮০ ডাউনলোড</span>
+              </div>
+            </div>
+            <button class="ni-btn">সাবস্ক্রাইব করো</button>
+          </div>
+          <div class="note-item">
+            <div class="note-av" style="background: #f5f3ff; color: #6d28d9">
+              নই
+            </div>
+            <div class="ni-info">
+              <div class="ni-name">
+                নাওমি ইসলাম
+                <span
+                  class="nibadge"
+                  style="background: #fff7ed; color: #c2410c"
+                  >KUET ২০২৪</span
+                >
+              </div>
+              <div class="ni-sub">
+                রসায়ন ১ম ও ২য় — বিক্রিয়া চার্ট + মেকানিজম
+              </div>
+              <div class="ni-stars">
+                ★★★★★ <span>(১৯৫ রিভিউ) · ১,৯৫০ ডাউনলোড</span>
+              </div>
+            </div>
+            <button class="ni-btn">সাবস্ক্রাইব করো</button>
+          </div>
+          <div class="note-item">
+            <div class="note-av" style="background: #fef2f2; color: #b91c1c">
+              মআ
+            </div>
+            <div class="ni-info">
+              <div class="ni-name">
+                মাহমুদ আলী
+                <span
+                  class="nibadge"
+                  style="background: #ecfeff; color: #0e7490"
+                  >DU ২০২৪</span
+                >
+              </div>
+              <div class="ni-sub">
+                উচ্চতর গণিত ১ম + ২য় — সম্পূর্ণ বোর্ড সমাধান
+              </div>
+              <div class="ni-stars">
+                ★★★★☆ <span>(১৫৮ রিভিউ) · ১,৫৮০ ডাউনলোড</span>
+              </div>
+            </div>
+            <button class="ni-btn">সাবস্ক্রাইব করো</button>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px">
+          <button class="btn-pteal">
+            <i class="fa-solid fa-upload"></i> তোমার নোটস আপলোড করো
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI GUIDE -->
+    <div id="sec-ai" class="page-sec full-col">
+      <div class="sec-inner wide">
+        <div class="sec-head">
+          <h2>🤖 AI ভর্তি গাইড</h2>
+          <p>
+            তোমার SSC ও HSC রোল এবং রেজিস্ট্রেশন নম্বর দাও — আবেদন ও পরীক্ষার
+            তারিখসহ সম্পূর্ণ যোগ্যতার তালিকা পাও।
+          </p>
+        </div>
+        <div class="ai-layout">
+          <div class="ai-form-col">
+            <div class="ai-form-wrap">
+              <h3 class="ai-form-h">তোমার তথ্য</h3>
+              <div class="fg">
+                <label class="ai-lbl">SSC রোল নম্বর</label
+                ><input
+                  class="ai-inp"
+                  id="ssc-roll"
+                  placeholder="যেমন: ১২৩৪৫৬"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">SSC রেজিস্ট্রেশন নম্বর</label
+                ><input
+                  class="ai-inp"
+                  id="ssc-reg"
+                  placeholder="যেমন: ১২৩৪৫৬৭৮৯০"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">SSC GPA</label
+                ><input
+                  class="ai-inp"
+                  id="ssc-gpa"
+                  placeholder="যেমন: ৫.০০"
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  max="5"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">HSC রোল নম্বর</label
+                ><input
+                  class="ai-inp"
+                  id="hsc-roll"
+                  placeholder="যেমন: ২৩৪৫৬৭"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">HSC রেজিস্ট্রেশন নম্বর</label
+                ><input
+                  class="ai-inp"
+                  id="hsc-reg"
+                  placeholder="যেমন: ২৩৪৫৬৭৮৯০১"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">HSC GPA</label
+                ><input
+                  class="ai-inp"
+                  id="hsc-gpa"
+                  placeholder="যেমন: ৫.০০"
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  max="5"
+                />
+              </div>
+              <div class="fg-row">
+                <div class="fg">
+                  <label class="ai-lbl">বিভাগ</label>
+                  <select class="ai-inp" id="ai-group">
+                    <option>বিজ্ঞান</option>
+                    <option>মানবিক</option>
+                    <option>বাণিজ্য</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label class="ai-lbl">পছন্দের বিষয়</label
+                  ><input
+                    class="ai-inp"
+                    id="ai-pref"
+                    placeholder="যেমন: CSE, ফার্মেসি..."
+                  />
+                </div>
+              </div>
+              <button class="btn-ai" onclick="runAI()">
+                <i class="fa-solid fa-brain"></i> যোগ্যতা যাচাই করো
+              </button>
+            </div>
+          </div>
+          <div class="ai-result-col">
+            <h3 class="ai-form-h">📊 যোগ্যতার ফলাফল</h3>
+            <div id="ai-loading" style="display: none" class="ai-loading-box">
+              <div class="ai-spinner"></div>
+              <p>AI সকল বিশ্ববিদ্যালয়ে তোমার যোগ্যতা যাচাই করছে...</p>
+            </div>
+            <div id="ai-results">
+              <p class="ai-note">
+                বাম দিকে তোমার তথ্য দাও এবং
+                <strong>যোগ্যতা যাচাই করো</strong> বাটনে ক্লিক করো।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHOLARSHIP -->
+    <div id="sec-scholarship" class="page-sec full-col">
+      <div class="sec-inner wide">
+        <div class="sec-head">
+          <h2>🎓 বৃত্তি কেন্দ্র</h2>
+          <p>দেশি ও বিদেশি বৃত্তি — এক জায়গায় সম্পূর্ণ তথ্য।</p>
+        </div>
+
+        <!-- Scholarship Application Form -->
+        <div class="sch-apply-banner">
+          <div class="sab-left">
+            <div class="sab-icon">📋</div>
+            <div>
+              <div class="sab-title">বৃত্তি ম্যাচিং-এ আবেদন করো</div>
+              <div class="sab-desc">
+                তোমার তথ্য পূরণ করো — আমাদের দল ম্যানুয়ালি রিভিউ করে তোমার জন্য
+                সেরা বৃত্তির পরামর্শ দেবে, বিদেশি বিশ্ববিদ্যালয়ের সুযোগসহ।
+              </div>
+            </div>
+          </div>
+          <button class="sch-btn" onclick="toggleSchForm()">
+            এখনই আবেদন করো →
+          </button>
+        </div>
+
+        <div id="sch-form-box" style="display: none">
+          <div class="sch-form-card">
+            <h3 class="ai-form-h">তোমার তথ্য</h3>
+            <div class="sch-form-grid">
+              <div class="fg">
+                <label class="ai-lbl">পুরো নাম</label
+                ><input
+                  class="ai-inp"
+                  id="sch-name"
+                  placeholder="তোমার পুরো নাম"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">মোবাইল নম্বর</label
+                ><input
+                  class="ai-inp"
+                  id="sch-mobile"
+                  placeholder="০১XXXXXXXXX"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">SSC GPA</label
+                ><input
+                  class="ai-inp"
+                  id="sch-ssc"
+                  placeholder="যেমন: ৫.০০"
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  max="5"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">HSC GPA</label
+                ><input
+                  class="ai-inp"
+                  id="sch-hsc"
+                  placeholder="যেমন: ৫.০০"
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  max="5"
+                />
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">বিভাগ</label>
+                <select class="ai-inp" id="sch-group">
+                  <option>বিজ্ঞান</option>
+                  <option>মানবিক</option>
+                  <option>বাণিজ্য</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label class="ai-lbl">পছন্দের দেশ / বিষয়</label
+                ><input
+                  class="ai-inp"
+                  id="sch-pref"
+                  placeholder="যেমন: জাপান / CSE"
+                />
+              </div>
+            </div>
+            <div class="fg">
+              <label class="ai-lbl">অতিরিক্ত কৃতিত্ব (ঐচ্ছিক)</label
+              ><textarea
+                class="ai-inp"
+                id="sch-extra"
+                rows="2"
+                placeholder="পুরস্কার, সহশিক্ষামূলক কার্যক্রম, ভাষা..."
+              ></textarea>
+            </div>
+            <button class="btn-ai" onclick="submitScholarship()">
+              <i class="fa-solid fa-paper-plane"></i> রিভিউর জন্য জমা দাও
+            </button>
+          </div>
+        </div>
+
+        <div class="sch-filter">
+          <button class="sf-btn active" onclick="filterSch(this, 'all')">
+            সব
+          </button>
+          <button class="sf-btn" onclick="filterSch(this, 'local')">
+            দেশি
+          </button>
+          <button class="sf-btn" onclick="filterSch(this, 'foreign')">
+            বিদেশি
+          </button>
+          <button class="sf-btn" onclick="filterSch(this, 'merit')">
+            মেধাভিত্তিক
+          </button>
+        </div>
+        <div class="sch-grid">
+          <div class="sch-card" data-type="local merit">
+            <div class="sch-flag">🇧🇩</div>
+            <div class="sch-info">
+              <div class="sch-name">প্রধানমন্ত্রীর শিক্ষা ট্রাস্ট</div>
+              <div class="sch-org">শিক্ষা মন্ত্রণালয়, বাংলাদেশ</div>
+              <div class="sch-desc">
+                সেরা HSC শিক্ষার্থীদের জন্য মাসিক উপবৃত্তি + টিউশন সহায়তা।
+              </div>
+              <div class="sch-tags">
+                <span class="stag">GPA ৫.০০</span
+                ><span class="stag">আবেদন: জুলাই</span
+                ><span class="stag local-t">দেশি</span>
+              </div>
+            </div>
+            <button class="sch-btn">বিস্তারিত →</button>
+          </div>
+          <div class="sch-card" data-type="foreign merit">
+            <div class="sch-flag">🇯🇵</div>
+            <div class="sch-info">
+              <div class="sch-name">MEXT বৃত্তি — জাপান</div>
+              <div class="sch-org">জাপান সরকার</div>
+              <div class="sch-desc">
+                জাপানে স্নাতক/স্নাতকোত্তর পড়ার জন্য সম্পূর্ণ বৃত্তি।
+              </div>
+              <div class="sch-tags">
+                <span class="stag">GPA ৪.৫+</span
+                ><span class="stag">আবেদন: মে</span
+                ><span class="stag foreign-t">বিদেশি</span>
+              </div>
+            </div>
+            <button class="sch-btn">বিস্তারিত →</button>
+          </div>
+          <div class="sch-card" data-type="foreign merit">
+            <div class="sch-flag">🇨🇳</div>
+            <div class="sch-info">
+              <div class="sch-name">চীনা সরকারি বৃত্তি (CSC)</div>
+              <div class="sch-org">চায়না স্কলারশিপ কাউন্সিল</div>
+              <div class="sch-desc">
+                চীনা বিশ্ববিদ্যালয়ে STEM-এ সম্পূর্ণ বৃত্তি।
+              </div>
+              <div class="sch-tags">
+                <span class="stag">GPA ৪.০+</span
+                ><span class="stag">আবেদন: ফেব্রু</span
+                ><span class="stag foreign-t">বিদেশি</span>
+              </div>
+            </div>
+            <button class="sch-btn">বিস্তারিত →</button>
+          </div>
+          <div class="sch-card" data-type="local merit">
+            <div class="sch-flag">🏛️</div>
+            <div class="sch-info">
+              <div class="sch-name">BUET মেধা বৃত্তি</div>
+              <div class="sch-org">বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়</div>
+              <div class="sch-desc">
+                BUET ভর্তি পরীক্ষায় শীর্ষ ১০০ জনের জন্য সম্পূর্ণ টিউশন মওকুফ।
+              </div>
+              <div class="sch-tags">
+                <span class="stag">শীর্ষ ১০০</span
+                ><span class="stag">স্বয়ংক্রিয়</span
+                ><span class="stag local-t">দেশি</span>
+              </div>
+            </div>
+            <button class="sch-btn">বিস্তারিত →</button>
+          </div>
+          <div class="sch-card" data-type="foreign">
+            <div class="sch-flag">🇹🇷</div>
+            <div class="sch-info">
+              <div class="sch-name">তুরস্ক বুরসলারি বৃত্তি</div>
+              <div class="sch-org">তুরস্ক সরকার</div>
+              <div class="sch-desc">
+                তুরস্কে স্নাতক থেকে পিএইচডি পর্যন্ত সম্পূর্ণ বৃত্তি।
+              </div>
+              <div class="sch-tags">
+                <span class="stag">GPA ৩.৫+</span
+                ><span class="stag">আবেদন: জানু</span
+                ><span class="stag foreign-t">বিদেশি</span>
+              </div>
+            </div>
+            <button class="sch-btn">বিস্তারিত →</button>
+          </div>
+          <div class="sch-card" data-type="local">
+            <div class="sch-flag">🏦</div>
+            <div class="sch-info">
+              <div class="sch-name">BRAC ব্যাংক–ডেইলি স্টার বৃত্তি</div>
+              <div class="sch-org">BRAC ব্যাংক + দ্য ডেইলি স্টার</div>
+              <div class="sch-desc">
+                আর্থিকভাবে সুবিধাবঞ্চিত মেধাবী শিক্ষার্থীদের জন্য বার্ষিক
+                পুরস্কার।
+              </div>
+              <div class="sch-tags">
+                <span class="stag">GPA ৪.০+</span
+                ><span class="stag">আবেদন: মার্চ</span
+                ><span class="stag local-t">দেশি</span>
+              </div>
+            </div>
+            <button class="sch-btn">বিস্তারিত →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="sec-profile" class="page-sec full-col">
+      <div class="sec-inner wide">
+        <div class="profile-layout">
+          <div class="profile-card">
+            <div class="pav-big">র</div>
+            <div class="pn-big">রাফি আহমেদ</div>
+            <div class="pc-big">নটর ডেম কলেজ, ঢাকা</div>
+            <div class="pstats">
+              <div class="ps-item">
+                <div class="ps-n">২,৫৬০</div>
+                <div class="ps-l">পয়েন্ট</div>
+              </div>
+              <div class="ps-item">
+                <div class="ps-n">৪২</div>
+                <div class="ps-l">যুদ্ধ জয়</div>
+              </div>
+              <div class="ps-item">
+                <div class="ps-n">৭৮%</div>
+                <div class="ps-l">নির্ভুলতা</div>
+              </div>
+            </div>
+            <div class="pbadges">
+              <span class="pbadge">🏆 শীর্ষ ১০</span
+              ><span class="pbadge">⚡ ৭ দিনের ধারা</span
+              ><span class="pbadge">📚 MCQ মাস্টার</span>
+            </div>
+            <button
+              class="btn-pteal"
+              style="width: 100%; margin-top: 12px; justify-content: center"
+            >
+              <i class="fa-solid fa-pen"></i> প্রোফাইল সম্পাদনা
+            </button>
+          </div>
+          <div class="study-tracker">
+            <div class="st-hdr">
+              <h3>📊 পড়ার ট্র্যাকার</h3>
+              <p>
+                প্রতিদিন বিষয় অনুযায়ী সময় লগ করো এবং সাপ্তাহিক বিশ্লেষণ দেখো।
+              </p>
+            </div>
+            <div class="log-box">
+              <h4>আজকের পড়া লগ করো</h4>
+              <div class="log-form">
+                <select class="log-inp" id="log-subject">
+                  <option value="">বিষয় বেছে নাও</option>
+                  <option>জীববিজ্ঞান ১ম পত্র</option>
+                  <option>জীববিজ্ঞান ২য় পত্র</option>
+                  <option>পদার্থবিজ্ঞান ১ম পত্র</option>
+                  <option>পদার্থবিজ্ঞান ২য় পত্র</option>
+                  <option>রসায়ন ১ম পত্র</option>
+                  <option>রসায়ন ২য় পত্র</option>
+                  <option>উচ্চতর গণিত ১ম</option>
+                  <option>উচ্চতর গণিত ২য়</option>
+                  <option>ইংরেজি ২য় পত্র</option>
+                  <option>আইসিটি</option>
+                </select>
+                <input
+                  class="log-inp"
+                  type="number"
+                  id="log-hours"
+                  placeholder="ঘণ্টা (যেমন: ২.৫)"
+                  min="0.5"
+                  max="12"
+                  step="0.5"
+                />
+                <button class="btn-log" onclick="logStudy()">
+                  <i class="fa-solid fa-plus"></i> যোগ করো
+                </button>
+              </div>
+            </div>
+            <div class="heat-sec">
+              <div class="heat-hdr">
+                <h4>কার্যক্রম — গত ৫২ সপ্তাহ</h4>
+                <div class="heat-legend">
+                  কম <span class="h0"></span><span class="h1"></span
+                  ><span class="h2"></span><span class="h3"></span
+                  ><span class="h4"></span> বেশি
+                </div>
+              </div>
+              <div class="heat-grid" id="heat-grid"></div>
+            </div>
+            <div class="wk-chart-sec">
+              <div class="wk-top">
+                <h4>এই সপ্তাহে বিষয় অনুযায়ী</h4>
+                <div class="wk-nav">
+                  <button class="wn" onclick="chgWeek(-1)">‹</button
+                  ><span id="wk-lbl">এই সপ্তাহ</span
+                  ><button class="wn" onclick="chgWeek(1)">›</button>
+                </div>
+              </div>
+              <div class="wk-chart" id="wk-chart"></div>
+              <div class="wk-total" id="wk-total">মোট: ০ ঘণ্টা</div>
+            </div>
+            <div class="subj-analysis">
+              <h4>৭ দিনের বিশ্লেষণ</h4>
+              <div id="sa-bars"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="fg-brand">
+          <div class="f-logo">খেলো<span>&amp;</span>শেখো</div>
+          <p>
+            বাংলাদেশের শিক্ষার্থীদের স্বপ্নের বিশ্ববিদ্যালয়ে পৌঁছাতে সাহায্য
+            করছি।
+          </p>
+          <div class="f-social">
+            <a href="#" class="fsoc"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="fsoc"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="fsoc"><i class="fa-brands fa-telegram"></i></a>
+          </div>
+        </div>
+        <div class="fg-col">
+          <h4>ফিচারসমূহ</h4>
+          <ul>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('questions');
+                  return false;
+                "
+                >প্রশ্নব্যাংক</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('battle');
+                  return false;
+                "
+                >MCQ যুদ্ধ</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('leaderboard');
+                  return false;
+                "
+                >লিডারবোর্ড</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('profile');
+                  return false;
+                "
+                >পড়ার ট্র্যাকার</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="fg-col">
+          <h4>রিসোর্স</h4>
+          <ul>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('roadmap');
+                  return false;
+                "
+                >ভিডিও রোডম্যাপ</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('notes');
+                  return false;
+                "
+                >নোটস</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('ai');
+                  return false;
+                "
+                >AI গাইড</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  showSection('scholarship');
+                  return false;
+                "
+                >বৃত্তি</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="fg-col">
+          <h4>প্রতিষ্ঠান</h4>
+          <ul>
+            <li><a href="#">আমাদের সম্পর্কে</a></li>
+            <li><a href="#">যোগাযোগ</a></li>
+            <li><a href="#">গোপনীয়তা</a></li>
+            <li><a href="#">শর্তাবলি</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © ২০২৫ খেলো এবং শেখো — বাংলাদেশের জন্য ❤️ দিয়ে তৈরি
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
